@@ -17,7 +17,7 @@ const TodoItem = ({ id, isDone, content, count }) => {
   const [editContent, setEditContent] = useState(content);
   const [editCount, setEditCount] = useState(count);
 
-  const onChangeCheck = () => onUpdate(id, { isDone: !isDone });
+  const onChangeCheck = () => toggleTodo(id);
 
   const onClickUpdate = () => {
     if (isEdit) {
@@ -37,7 +37,7 @@ const TodoItem = ({ id, isDone, content, count }) => {
 
   return (
     <div className={`TodoItem${isDone ? " isDone" : ""}`}>
-      <input type="checkbox" checked={isDone} onChange={() => toggleTodo(id)} />
+      <input type="checkbox" checked={isDone} onChange={onChangeCheck} />
       {isEdit ? (
         <>
           <input type="text"
