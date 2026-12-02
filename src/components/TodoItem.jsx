@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import './TodoItem.css'
+import { useTodoStore } from '../context/todo/TodoContext';
 
 // const toInputDate = (time) => {
 //   const d = new Date(time)
@@ -9,7 +10,9 @@ import './TodoItem.css'
 //   return `${d.getFullYear()}-${mm}-${dd}`
 // }
 
-const TodoItem = ({ id, isDone, content, count, onUpdate, onDelete }) => {
+const TodoItem = ({ id, isDone, content, count }) => {
+  const { updateTodo, deleteTodo, toggleTodo } = useTodoStore();
+
   const [isEdit, setIsEdit] = useState(false);
   const [editContent, setEditContent] = useState(content);
   const [editCount, setEditCount] = useState(count);
@@ -20,7 +23,7 @@ const TodoItem = ({ id, isDone, content, count, onUpdate, onDelete }) => {
     if (isEdit) {
       if (!editContent.trim()) return;
 
-      onUpdate(id, {
+      updateTodo(id, {
         content: editContent,
         count: editCount
       })
@@ -29,12 +32,12 @@ const TodoItem = ({ id, isDone, content, count, onUpdate, onDelete }) => {
   }
 
   const onClickDelete = () => {
-    onDelete(id);
+    deleteTodo(id);
   }
 
   return (
     <div className={`TodoItem${isDone ? " isDone" : ""}`}>
-      <input type="checkbox" checked={isDone} onChange={onChangeCheck} />
+      <input type="checkbox" checked={isDone} onChange={() => toggleTodo(id)} />
       {isEdit ? (
         <>
           <input type="text"
@@ -49,7 +52,7 @@ const TodoItem = ({ id, isDone, content, count, onUpdate, onDelete }) => {
       ) : (
         <>
           <div className="content">{content}</div>
-          <div className="count">{count+"EA"}</div>
+          <div className="count">{count + "EA"}</div>
         </>
       )}
       <div className="btns-wrap">
