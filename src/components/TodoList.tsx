@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import TodoItem from './TodoItem'
 import './TodoList.css'
 import { useTodoStore } from '../context/todo/TodoContext'

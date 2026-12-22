@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import './TodoItem.css'
 import { useTodoStore } from '../context/todo/TodoContext';
+import type { Todo } from '../type';
 
 // const toInputDate = (time) => {
 //   const d = new Date(time)
@@ -10,29 +11,39 @@ import { useTodoStore } from '../context/todo/TodoContext';
 //   return `${d.getFullYear()}-${mm}-${dd}`
 // }
 
-const TodoItem = ({ id, isDone, content, count }) => {
+type TodoItemProps = Todo
+
+const TodoItem = ({ id, isDone, content, count }: TodoItemProps) => {
   const { updateTodo, deleteTodo, toggleTodo } = useTodoStore();
 
   const [isEdit, setIsEdit] = useState(false);
   const [editContent, setEditContent] = useState(content);
-  const [editCount, setEditCount] = useState(count);
+  const [editCount, setEditCount] = useState(String(count));
 
   const onChangeCheck = () => toggleTodo(id);
+
 
   const onClickUpdate = () => {
     if (isEdit) {
       if (!editContent.trim()) return;
 
+      const parsedCount = Number(editCount);
       updateTodo(id, {
         content: editContent,
-        count: editCount
-      })
+        count: Number.isFinite(parsedCount) ? parsedCount : 0,
+      });
     }
-    setIsEdit(!isEdit)
-  }
+    setIsEdit(!isEdit);
+  };
 
   const onClickDelete = () => {
     deleteTodo(id);
+  }
+
+  const onKeyupEnter = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      onClickUpdate()
+    }
   }
 
   return (
@@ -40,10 +51,12 @@ const TodoItem = ({ id, isDone, content, count }) => {
       <input type="checkbox" checked={isDone} onChange={onChangeCheck} />
       {isEdit ? (
         <>
-          <input type="text"
+          <input
+            type="text"
             className='content'
-            value={editContent}
-            onChange={(e) => setEditContent(e.target.value)} />
+            onKeyUp={onKeyupEnter}
+            onChange={(e) => setEditContent(e.target.value)}
+            value={editContent} />
           <input type="number"
             className='count'
             value={editCount}
