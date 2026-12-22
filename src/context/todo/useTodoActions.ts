@@ -1,6 +1,18 @@
-import { ACTIONS } from "./actions";
+import type { Dispatch, RefObject } from "react";
+import type { TodoUpdate } from "../../type";
+import { ACTIONS, type TodoAction } from "./actions";
 
-export const createTodoActions = (dispatch, idRef) => {
+export type TodoActions = {
+  createTodo: (content: string) => void;
+  toggleTodo: (id: number) => void;
+  updateTodo: (targetId: number, update: TodoUpdate) => void;
+  deleteTodo: (id: number) => void;
+}
+
+export const createTodoActions = (
+  dispatch: Dispatch<TodoAction>,
+  idRef: RefObject<number>
+): TodoActions => {
   return {
     createTodo: (content) => {
       const text = (content ?? "").trim()

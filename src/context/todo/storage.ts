@@ -1,7 +1,8 @@
+import type { Todo } from "../../type"
 const LS_KEY = "todo-context-v1"
 
 
-export const loadTodos = () => {
+export const loadTodos = (): Todo[] | null => {
   try {
     const saved = JSON.parse(localStorage.getItem(LS_KEY) || "null")
     return Array.isArray(saved) ? saved : null
@@ -11,6 +12,6 @@ export const loadTodos = () => {
 }
 
 
-export const saveTodos = (todos) => {
+export const saveTodos = (todos: Todo[]): void => {
   localStorage.setItem(LS_KEY, JSON.stringify(todos))
 }
